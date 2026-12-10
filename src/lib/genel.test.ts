@@ -371,7 +371,7 @@ describe('genel PDF okuyucu', () => {
   })
 
   it('Ziraat adı geçen ekstre özel okuyucuya, geçmeyen genel okuyucuya gider', () => {
-    const satirlar = ['KART NO : 0000########1111', '22.11.2026  ÖRNEK MARKET  69,90  0,00', '23.11.2026  şubehesaptan ödeme  50,00+']
+    const satirlar = ['KART NO : 0000########1111', '20.11.2026  ÖRNEK MARKET  45,00  0,00', '23.11.2026  şubehesaptan ödeme  50,00+']
     expect(pdfDokum([['T.C. ZİRAAT BANKASI A.Ş.', ...satirlar]]).banka).toBe('ziraat')
     expect(pdfDokum([['Örnek Kart Ekstresi', ...satirlar]]).banka).toBe('genel')
   })
