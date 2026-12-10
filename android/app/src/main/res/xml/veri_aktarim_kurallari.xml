@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ bulut yedeği ve cihaz aktarımı: şifreli Gemini anahtarı girmez. Geri kalan her şey varsayılan gibi. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="gizli_anahtar.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="gizli_anahtar.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 ve öncesi otomatik yedek: şifreli Gemini anahtarı yedeğe girmez. Geri kalan her şey varsayılan gibi. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="gizli_anahtar.xml" />
+</full-backup-content>

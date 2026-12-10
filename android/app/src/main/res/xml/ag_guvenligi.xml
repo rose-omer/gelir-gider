@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  yunusonline.com yalnız yaprak sertifikayı gönderiyor; ara sertifika eksik. Android zinciri
+  kuramıyor ("Trust anchor for certification path not found"). Ara sertifika (Sectigo Public
+  Server Authentication CA DV R36, 2036'ya dek geçerli) yalnız bu alan için güvenilir eklenir.
+  Doğrulama açık kalır; öteki alanlar sistem ayarıyla çalışır.
+-->
+<network-security-config>
+    <domain-config>
+        <domain includeSubdomains="true">yunusonline.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/sectigo_dv_r36" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
