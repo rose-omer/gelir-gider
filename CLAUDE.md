@@ -13,6 +13,7 @@ Kişisel gelir-gider uygulaması: Vite + React + TypeScript, Dexie (IndexedDB), 
 - Depo ve web sürümü herkese açık. Koda, teste, belgeye, PR metnine kullanıcının bankası, kartı, kart günü, maaş
   günü yazılmaz; `src/db.ts` başlangıç hesapları genel adlıdır.
 - Telefondan okuduğun veriyi geçici dosyaya yazdıysan iş bitince sil.
+- Fiş fotoğrafı telefonda okunur (ML Kit); resim hiçbir sunucuya gitmez, geçici çekim dosyası silinir.
 - Anahtar ve jeton koda girmez. Gemini anahtarı yalnız telefonda durur (Android Keystore).
 
 ## Git

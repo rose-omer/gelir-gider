@@ -1,12 +1,15 @@
-import { ChevronDown, Delete, X } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { Camera, ChevronDown, Delete, Image, X } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { SayfaBasi } from '../bilesenler'
 import { db } from '../db'
+import { fisOku, fisOkumaAcik } from '../fisOku'
 import { Ikon } from '../ikonlar'
 import type { Hesap, Islem, IslemTuru } from '../lib/defter'
 import type { Duzenli } from '../lib/duzenli'
 import { bakiyeler, borcHesabi } from '../lib/defter'
 import { esikUyarisi, kategoriGiderleri } from '../lib/butce'
+import type { FisSonucu } from '../lib/fis'
+import { kategoriTahmin } from '../lib/iceAktar'
 import { tlCoz, tlSade, tlYaz, tutarGirdisi, tutarGoster } from '../lib/para'
 import { odemePlani } from '../lib/plan'
 import { donemBul } from '../lib/rapor'
@@ -181,6 +184,16 @@ export function Ekle({ veri, id, taslak, bildir }: { veri: Veri; id?: number; ta
   }
 
   const yaz = (metin: string) => { setTutar(tutarGirdisi(metin)); setHata('') }
+
+  /** Fişten okunanlar forma yazılır; kayıt yine Kaydet ile açılır. */
+  function fistenDoldur(f: FisSonucu) {
+    if (f.tutar != null) yaz(tlSade(f.tutar))
+    if (f.tarih) setTarih(f.tarih)
+    if (!f.market) return
+    setNot(f.market)
+    const tahmin = kategoriler.find((k) => k.id === kategoriTahmin(f.market!, 'gider', kategoriler))
+    if (tahmin && tahmin.ad !== 'Diğer') setKategoriId(tahmin.id)
+  }
   const gorunen = tutarGoster(tutar)
   const kisaListe = hepsi || katListesi.length <= KISA_LISTE + 1 ? katListesi
     : [...katListesi.slice(0, KISA_LISTE), ...katListesi.slice(KISA_LISTE).filter((k) => k.id === kategoriId)]
@@ -209,6 +222,7 @@ export function Ekle({ veri, id, taslak, bildir }: { veri: Veri; id?: number; ta
 
       <div className="yuzey">
       {taslak && !mevcut && <p className="bolum taslak-notu">{td!.ad} · vade {taslak.vade.split('-').reverse().join('.')}{td!.yaklasik ? '. Tutar yaklaşık; faturadaki tutarı yaz.' : ''}</p>}
+      {giderMi && fisOkumaAcik() && <FisBolumu doldur={fistenDoldur} />}
       <fieldset className="bolum">
         <legend className="gizli">İşlem türü</legend>
         <div className="sekmeli" role="radiogroup">
@@ -294,6 +308,52 @@ export function Ekle({ veri, id, taslak, bildir }: { veri: Veri; id?: number; ta
         </button>
       )}
     </form>
+  )
+}
+
+/** Fiş fotoğrafından tutar, market ve tarih. Yalnız Android uygulamasında görünür. */
+function FisBolumu({ doldur }: { doldur: (f: FisSonucu) => void }) {
+  const [okunuyor, setOkunuyor] = useState(false)
+  const [sonuc, setSonuc] = useState<{ metin: string; uyari?: string; hata?: boolean }>()
+
+  async function sec(e: ChangeEvent<HTMLInputElement>) {
+    const dosya = e.target.files?.[0]
+    // Aynı fotoğraf yeniden seçilebilsin.
+    e.target.value = ''
+    if (!dosya) return
+    setOkunuyor(true)
+    setSonuc(undefined)
+    try {
+      const f = await fisOku(dosya)
+      doldur(f)
+      setSonuc(f.tutar != null
+        ? { metin: `Fişten: ${[f.market, `${tlSade(f.tutar)} TL`].filter(Boolean).join(', ')}. Kontrol edip kaydet.`, uyari: f.uyari }
+        : { metin: 'Tutar okunamadı. Fişi düz ve aydınlık yerde yeniden çek ya da tutarı elle yaz.', hata: true })
+    } catch {
+      setSonuc({ metin: 'Fotoğraf okunamadı. Yeniden dene ya da elle yaz.', hata: true })
+    } finally {
+      setOkunuyor(false)
+    }
+  }
+
+  return (
+    <div className="bolum">
+      <div className="form-dugmeler">
+        <label className="dugme ikincil ikonlu fis-dugme">
+          <Camera size={18} aria-hidden="true" />Fiş çek
+          <input className="gizli" type="file" accept="image/*" capture="environment" disabled={okunuyor} onChange={(e) => void sec(e)} />
+        </label>
+        <label className="dugme ikincil ikonlu fis-dugme">
+          <Image size={18} aria-hidden="true" />Galeriden
+          <input className="gizli" type="file" accept="image/*" disabled={okunuyor} onChange={(e) => void sec(e)} />
+        </label>
+      </div>
+      <div aria-live="polite">
+        {okunuyor && <p className="not">Fiş okunuyor…</p>}
+        {sonuc && <p className={sonuc.hata ? 'hata' : 'not'}>{sonuc.metin}</p>}
+        {sonuc?.uyari && <p className="hata">{sonuc.uyari}</p>}
+      </div>
+    </div>
   )
 }
 

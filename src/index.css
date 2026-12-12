@@ -278,6 +278,11 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; 
 .dugme.ikonlu { grid-auto-flow: column; justify-content: center; gap: var(--b2); }
 .alis-yenile { margin-top: var(--b2); }
 
+/* Fiş düğmeleri: görünen label, dosya girişi gizli. */
+.dugme.ikincil.fis-dugme { flex: 1; align-items: center; cursor: pointer; }
+.fis-dugme:has(input:focus-visible) { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.fis-dugme:has(input:disabled) { color: var(--murekkep-2); cursor: progress; }
+
 .degisim-listesi li { display: grid; grid-template-columns: 1fr auto; column-gap: var(--b3); padding: var(--b2) 0; border-top: 1px solid var(--cizgi); }
 .degisim-listesi li:last-child { border-bottom: 1px solid var(--cizgi); }
 .degisim-ad { font-weight: 700; }
