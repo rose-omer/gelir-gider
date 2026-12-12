@@ -10,6 +10,8 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         // Yerel eklenti: Gemini anahtarı (Android Keystore) ve isteği.
         registerPlugin(GizliAnahtarPlugin.class);
+        // Yerel eklenti: fiş fotoğrafındaki yazıyı telefonda okur.
+        registerPlugin(FisOkuPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }

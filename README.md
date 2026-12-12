@@ -29,10 +29,11 @@ Görüntüler uydurma veriyle alındı.
 2. **Hesaplar**'da her hesabın bugünkü bakiyesini, kart borcunu ve maaş gününü gir.
 3. Kira, fatura, abonelik ve taksitleri **Düzenli ödemeler**'e ekle.
 4. Alttaki **+** ile gider, gelir ya da transfer kaydet. Kart borcu ödemesi banka → kart transferidir.
-5. Banka dökümünü **İşlemler → İçe aktar** ile yükle (CSV, Excel, PDF). Dosya cihazda okunur.
-6. **Hesaplar → Yedek** ile parolalı yedek al.
+5. APK'da **+** ekranında **Fiş çek** ya da **Galeriden** ile tutar, market ve tarih dolar. Fotoğraf telefondan çıkmaz.
+6. Banka dökümünü **İşlemler → İçe aktar** ile yükle (CSV, Excel, PDF). Dosya cihazda okunur.
+7. **Hesaplar → Yedek** ile parolalı yedek al.
 
-Canlı market fiyatı, bildirimler ve yapay zekâ yorumu yalnız APK'da çalışır.
+Fiş okuma, canlı market fiyatı, bildirimler ve yapay zekâ yorumu yalnız APK'da çalışır.
 
 ## Nasıl çalışır
 
@@ -81,6 +82,8 @@ Pages'e yayınlar.
 | `src/lib/analiz.ts` | Yapay zekâ özeti, istek gövdesi, cevap ayıklama, günlük sayaç (saf, testli) |
 | `src/lib/analizVeri.ts` | Giden harcama satırları, işyeri adı süzgeci, haftalık özet, "alırsam" hesabı (saf, testli) |
 | `src/gizliAnahtar.ts`, `android/.../GizliAnahtarPlugin.java` | Gemini anahtarı (Keystore) ve isteği gönderen yerel eklenti |
+| `src/lib/fis.ts` | Fiş satırlarından tutar, market ve tarih (saf, testli) |
+| `src/fisOku.ts`, `android/.../FisOkuPlugin.java` | Fiş fotoğrafını telefonda okuyan yerel eklenti (ML Kit) |
 | `src/index.css` | Bütün stil ve renk değişkenleri |
 | `scripts/ikon-uret.mjs` | Uygulama ve APK simgelerini (PNG) üretir |
 | `capacitor.config.ts`, `android/` | APK paketi |
